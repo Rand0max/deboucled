@@ -42,7 +42,7 @@ const JVC_SEL = {
     topicBlocFormulaire: '#forums-post-message-editor, #forums-post-topic-editor, #bloc-formulaire-forum',
     messageTopicInput: 'textarea[name="message_topic"], textarea[name="message_reponse"], #message_topic',
     // misc
-    blocPreRight: '#js-list-message-tools-actions .buttonsNavbar, #js-list-topics-tools-actions, .bloc-pre-right',
+    blocPreRight: '#js-list-message-tools-actions, #js-list-topics-tools-actions, .bloc-pre-right',
 };
 
 // Extracts the topic author pseudo from a topic list row, handling both the legacy DOM

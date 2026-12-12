@@ -1,5 +1,8 @@
 # Changelog Déboucled
 
+## [2.80.9] (12/12/2026)
+- Corrections de l'affichage des boutons (Déboucled, défilement automatique) et du filtrage de la recherche (Rand0max)
+
 ## [2.80.8] (12/12/2026)
 - Désactivation de Décensured (Rand0max)
 

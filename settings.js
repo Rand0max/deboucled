@@ -800,39 +800,27 @@ function addSettingButton() {
         return button;
     }
 
-    // Ensure the button exists inside the container and is last (right-aligned).
-    function ensureButton(container, nativeNavbar) {
-        let existing = container.querySelector(':scope > #deboucled-option-button');
-        if (!existing) {
-            existing = createDeboucledButton(nativeNavbar);
-            container.appendChild(existing);
-        } else if (container.lastElementChild !== existing) {
-            container.appendChild(existing); // keep it last
-        }
-        existing.onclick = optionOnclick;
-    }
-
-    // JVC hydrates #js-list-topics-tools-actions (empty placeholder in SSR)
-    // asynchronously, injecting a .buttonsNavbar child that holds the toolbar.
-    // Observe it so the button is placed INSIDE the navbar, on the right
-    // (after "Actualiser"), and re-injected if JVC re-renders.
-    function observeTopicsToolbar(container) {
+    // JVC renders its toolbar (.buttonsNavbar) asynchronously, through a React portal that appends it
+    // to an SSR placeholder (#js-list-topics-tools-actions / #js-list-message-tools-actions) without
+    // clearing it. Use one single button and move it instead of creating another one: into the navbar
+    // as soon as it exists, and back into it if JVC re-renders.
+    function observeToolbar(container, isTopicList) {
         if (container.dataset.deboucledObserved === '1') return;
         container.dataset.deboucledObserved = '1';
 
+        const button = createDeboucledButton(true);
+        button.onclick = optionOnclick;
+
+        // Topic list: the button waits in the placeholder until the navbar shows up, and stays last (right-aligned).
+        // Topic page: navbar only, and other buttons (smooth scroll, JVChat...) are free to follow it.
         const placeButton = () => {
-            const navbar = container.querySelector(':scope > .buttonsNavbar') || container;
-            ensureButton(navbar, true);
+            const navbar = container.querySelector(':scope > .buttonsNavbar') || (isTopicList ? container : null);
+            if (!navbar) return;
+            if (button.parentElement !== navbar || (isTopicList && navbar.lastElementChild !== button)) navbar.appendChild(button);
         };
         placeButton();
 
-        const obs = new MutationObserver(() => {
-            const navbar = container.querySelector(':scope > .buttonsNavbar') || container;
-            const btn = navbar.querySelector(':scope > #deboucled-option-button');
-            if (btn && navbar.lastElementChild === btn) return;
-            placeButton();
-        });
-        obs.observe(container, { childList: true, subtree: true });
+        new MutationObserver(placeButton).observe(container, { childList: true, subtree: true });
     }
 
     let optionOnclick = function (e) {
@@ -845,14 +833,8 @@ function addSettingButton() {
     let blocMenu = document.querySelectorAll(JVC_SEL.blocPreRight);
     if (blocMenu.length === 0) blocMenu = document.querySelectorAll('div:not(.pagination) > .action-right, .formulaireTopic__actionsHeader');
     blocMenu.forEach(e => {
-        // New JVC navbar: place the button at the end (right side) with native sizing
-        if (e.classList.contains('buttonsNavbar')) {
-            e.appendChild(createDeboucledButton(true));
-        } else if (e.id === 'js-list-message-tools-actions') {
-            const navbar = e.querySelector('.buttonsNavbar') || e;
-            navbar.appendChild(createDeboucledButton(true));
-        } else if (e.id === 'js-list-topics-tools-actions') {
-            observeTopicsToolbar(e);
+        if (e.id === 'js-list-topics-tools-actions' || e.id === 'js-list-message-tools-actions') {
+            observeToolbar(e, e.id === 'js-list-topics-tools-actions');
         } else {
             e.prepend(createDeboucledButton());
         }
@@ -879,19 +861,26 @@ function addSearchFilterToggle() {
 
     if (document.querySelector('#deboucled-search-filter-toggle')) return optionFilterResearch;
 
-    const formRechForum = document.querySelector('.form-rech-forum, #js-list-topics-tools-actions .forumSearchBar__form, .forumSearchBar__form');
-    if (!formRechForum) return optionFilterResearch;
-
     let toggleElem = document.createElement('label');
     toggleElem.className = 'deboucled-switch deboucled-search-filter-switch';
     toggleElem.title = 'Filtrer les résultats avec Déboucled';
     toggleElem.innerHTML = `<input type="checkbox" id="deboucled-search-filter-toggle" ${optionFilterResearch ? 'checked' : ''}><span class="deboucled-toggle-slider round red"></span>`;
-    formRechForum.appendChild(toggleElem);
-
-    document.querySelector('#deboucled-search-filter-toggle').oninput = (e) => {
+    toggleElem.querySelector('#deboucled-search-filter-toggle').oninput = (e) => {
         store.set(storage_optionFilterResearch, e.currentTarget.checked);
         window.location.reload();
     };
+
+    // The toggle lives in the first search form of the page: the toolbar one, else the mobile search panel
+    const placeToggle = () => {
+        const formRechForum = document.querySelector('.form-rech-forum, #js-list-topics-tools-actions .forumSearchBar__form, .forumSearchBar__form');
+        if (formRechForum && toggleElem.parentElement !== formRechForum) formRechForum.appendChild(toggleElem);
+    };
+    placeToggle();
+
+    // New JVC DOM: both forms are rendered asynchronously by React, and the toolbar one is dropped and
+    // recreated when the window crosses the mobile breakpoint. Follow them with this single toggle.
+    const observer = new MutationObserver(placeToggle);
+    document.querySelectorAll('#js-list-topics-tools-actions, #js-form-search').forEach(e => observer.observe(e, { childList: true, subtree: true }));
 
     return optionFilterResearch;
 }

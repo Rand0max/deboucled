@@ -803,11 +803,26 @@ async function handleTopicMessages() {
 async function handleSearch() {
     const optionFilterResearch = addSearchFilterToggle();
     const topicOptions = prepareTopicOptions();
-    if (optionFilterResearch) await handleTopicList(false, topicOptions);
 
-    let topics = getAllTopics(document);
-    if (!topics || topics.length <= 1) return; // first is header
-    await handleTopicListOptions(topics, topicOptions);
+    const handleResults = async () => {
+        if (optionFilterResearch) await handleTopicList(false, topicOptions);
+
+        let topics = getAllTopics(document);
+        if (!topics || topics.length <= 1) return; // first is header
+        await handleTopicListOptions(topics, topicOptions);
+    };
+
+    // New JVC DOM: the results are rendered asynchronously by React, and never when the search is empty.
+    // Handle them once they show up, without holding up the rest of the startup.
+    const searchResults = document.querySelector('#list-topics-search-result');
+    if (searchResults && !searchResults.querySelector(JVC_SEL.topicListItem)) {
+        awaitElements(searchResults, JVC_SEL.topicListItem)
+            .then(handleResults)
+            .catch(error => { console.error(error); sendDiagnostic(0, error); });
+        return;
+    }
+
+    await handleResults();
 }
 
 function handlePrivateMessage(privateMessageElement, author) {

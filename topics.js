@@ -998,9 +998,12 @@ function createSmoothScroll(handleMessageCallback) {
     buildFloatingNavbar(infScroll);
 }
 
-function buildEnableSmoothScrollButton(smoothScrollCallback) {
-    const bottomMenu = document.querySelector('.bloc-outils-bottom > .bloc-pre-right') || document.querySelector(JVC_SEL.blocPreRight);
+async function buildEnableSmoothScrollButton(smoothScrollCallback) {
+    let bottomMenu = document.querySelector('.bloc-outils-bottom > .bloc-pre-right') || document.querySelector(JVC_SEL.blocPreRight);
     if (!bottomMenu) return;
+
+    // New JVC toolbar: the navbar is rendered asynchronously inside its placeholder
+    if (bottomMenu.id === 'js-list-message-tools-actions') [bottomMenu] = await awaitElements(bottomMenu, ':scope > .buttonsNavbar');
 
     const buttonEnableSC = document.createElement('button');
 
