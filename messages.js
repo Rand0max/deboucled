@@ -173,8 +173,7 @@ function buildMessagesHeader() {
         }
     };
 
-    let paginationElement = document.querySelector(JVC_SEL.paginationContainer);
-    insertAfter(ignoredMessageHeader, paginationElement);
+    insertAfterTopPagination(ignoredMessageHeader);
     ignoredMessageHeader.appendChild(toggleIgnoredAuthors);
     ignoredMessageHeader.appendChild(ignoredAuthors);
 }

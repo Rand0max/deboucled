@@ -995,6 +995,12 @@ function createSmoothScroll(handleMessageCallback) {
     document.querySelector('.btn-repondre-msg')?.addEventListener('click', () => toggleInfiniteScroll(infScroll, false));
     document.querySelector(JVC_SEL.messageTopicInput)?.addEventListener('focus', () => toggleInfiniteScroll(infScroll, false));
 
+    // New JVC DOM: the native reply button lives in the toolbar rendered by React. Bring the editor back
+    // before JVC's own handler runs (hence the capture), since it can't focus a hidden editor.
+    document.querySelector('#js-list-message-tools-actions')?.addEventListener('click', (e) => {
+        if (e.target.closest('.buttonsNavbar__button')?.querySelector('.icon-reply')) toggleInfiniteScroll(infScroll, false);
+    }, { capture: true });
+
     buildFloatingNavbar(infScroll);
 }
 

@@ -682,12 +682,10 @@ function handleTopicHeader(messageOptions) {
 }
 
 function displayTopicDeboucledMessage() {
-    const topBlocPagi = document.querySelector(JVC_SEL.paginationContainer);
-    if (!topBlocPagi) return;
     let topicDeboucledDiv = document.createElement('div');
     topicDeboucledDiv.className = 'bloc-message-forum messageUser deboucled-topic-deboucled-message';
     topicDeboucledDiv.textContent = 'Topic 100% déboucled !';
-    insertAfter(topicDeboucledDiv, topBlocPagi);
+    insertAfterTopPagination(topicDeboucledDiv);
 }
 
 function prepareTopicOptions() {
@@ -790,14 +788,14 @@ async function handleTopicMessages() {
     // for replaced .messageUser nodes and re-run handleMessage on them.
     setupMessageRehydrationObserver(messageOptions);
 
-    setTimeout(() => {
-        const postMessageElement = document.querySelector('.postMessage');
+    // New JVC DOM: the editor and its post button are rendered asynchronously by React (only on demand on mobile)
+    onElementsAdded(document.querySelector(JVC_SEL.topicBlocFormulaire), '.postMessage', (postMessageElement) => {
         prependEvent(
             postMessageElement,
             'click',
             handlePostMessage,
             { stopPropagation: true, executeOriginal: true });
-    }, 1000);
+    });
 }
 
 async function handleSearch() {

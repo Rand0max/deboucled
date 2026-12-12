@@ -297,6 +297,19 @@ function insertAfter(newNode, referenceNode) {
     referenceNode.parentNode.insertBefore(newNode, referenceNode.nextSibling);
 }
 
+// Inserts the node right below the top pagination. On the new JVC DOM that pagination is rendered
+// asynchronously by React inside its placeholder: the node waits there, then follows the pagination.
+function insertAfterTopPagination(newNode) {
+    const placeholder = document.querySelector('.js-pagination-top');
+    if (!placeholder) {
+        const pagination = document.querySelector(JVC_SEL.paginationContainer);
+        if (pagination) insertAfter(newNode, pagination);
+        return;
+    }
+    placeholder.appendChild(newNode);
+    onElementsAdded(placeholder, ':scope > .pagination', (pagination) => insertAfter(newNode, pagination));
+}
+
 function plural(nb) {
     return nb > 1 ? 's' : '';
 }
@@ -428,6 +441,20 @@ async function awaitElements(target, selector) {
         });
         observer.observe(target, { childList: true, subtree: true });
     });
+}
+
+// Runs the callback for each element matching the selector under the target: those already there, then
+// those added later (rendered asynchronously by JVC, or re-created). Each element is handled only once.
+function onElementsAdded(target, selector, callback) {
+    if (!target) return;
+    const handledElements = new WeakSet();
+    const handleNewElements = () => target.querySelectorAll(selector).forEach((element) => {
+        if (handledElements.has(element)) return;
+        handledElements.add(element);
+        callback(element);
+    });
+    handleNewElements();
+    new MutationObserver(handleNewElements).observe(target, { childList: true, subtree: true });
 }
 
 function getWordBoundsAtPosition(str, position) {

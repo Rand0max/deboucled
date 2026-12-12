@@ -227,9 +227,11 @@ function addMessageQuoteEvents(allMessages) {
 }
 
 function addAuthorSuggestionEvent() {
-    const textArea = document.querySelector(JVC_SEL.messageTopicInput);
-    if (!textArea) return;
+    // New JVC DOM: the editor is rendered asynchronously by React (only on demand on mobile)
+    onElementsAdded(document.querySelector(JVC_SEL.topicBlocFormulaire), JVC_SEL.messageTopicInput, addAuthorSuggestion);
+}
 
+function addAuthorSuggestion(textArea) {
     const parentContainer = textArea.parentElement;
     parentContainer.style.position = 'relative';
 

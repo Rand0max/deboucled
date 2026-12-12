@@ -886,29 +886,45 @@ function addSearchFilterToggle() {
 }
 
 function addDisableFilteringButton() {
-    const menuForumElement = document.querySelector('.menu-user-forum');
+    // Forum menu: the legacy one, or the placeholder of the gear menu rendered by React on the new JVC DOM
+    const menuForumElement = document.querySelector('.menu-user-forum, #forums-settings-app');
     if (!menuForumElement) return;
 
     const forumId = getForumId();
     if (!forumId) return;
     forumFilteringIsDisabled = filteringIsDisabled(forumId);
 
+    const setFilteringEnabled = (enabled) => {
+        if (enabled) disabledFilteringForumSet.delete(forumId);
+        else disabledFilteringForumSet.add(forumId);
+
+        store.set(storage_disabledFilteringForums, JSON.stringify([...disabledFilteringForumSet]));
+        window.location.reload();
+    };
+
     const enableFilteringId = 'deboucled-enable-filtering';
+
+    if (menuForumElement.id === 'forums-settings-app') {
+        const spiralLogo = '<svg width="16px" viewBox="0 2 24 24" fill="currentColor" style="margin-right: 7px; vertical-align: text-bottom;"><use href="#spirallogo"/></svg>';
+        const menuItem = document.createElement('li');
+        menuItem.className = 'dropdownCustom__item';
+        menuItem.innerHTML = `<div class="userParameters__parameterItem"><span class="userParameters__parameterText">${spiralLogo}Activer Déboucled sur ce forum</span><button type="button" id="${enableFilteringId}" class="buttonSwitch${forumFilteringIsDisabled ? '' : ' buttonSwitch--isActive'}" tabindex="-1"><span class="buttonSwitch__caret"></span></button></div>`;
+        menuItem.onclick = () => setFilteringEnabled(forumFilteringIsDisabled);
+
+        // Same single entry, added above "Annuler" whenever React (re)creates the menu
+        onElementsAdded(menuForumElement, '.dropdownCustom__list', (menuList) => {
+            menuList.insertBefore(menuItem, menuList.querySelector('.dropdownCustom__cancel')?.closest('li') ?? null);
+        });
+        return;
+    }
+
     let menuChild = document.createElement('li');
     const spiralLogo = '<span class="deboucled-svg-spiral-black" style="margin-right: 7px;"><svg width="16px" viewBox="0 2 24 24" id="deboucled-spiral-logo"><use href="#spirallogo"/></svg></span>';
     menuChild.innerHTML = `<span class="float-start">${spiralLogo}Activer Déboucled sur ce forum</span><input type="checkbox" class="input-on-off" id="${enableFilteringId}"${forumFilteringIsDisabled ? '' : ' checked=""'}><label for="${enableFilteringId}" class="btn-on-off"></label>`;
     menuForumElement.appendChild(menuChild);
 
     const toggleFiltering = document.querySelector(`#${enableFilteringId}`);
-    toggleFiltering.oninput = (e) => {
-
-        const checked = e.currentTarget.checked; // Checked = filtrage activé
-        if (checked) disabledFilteringForumSet.delete(forumId);
-        else disabledFilteringForumSet.add(forumId);
-
-        store.set(storage_disabledFilteringForums, JSON.stringify([...disabledFilteringForumSet]));
-        window.location.reload();
-    };
+    toggleFiltering.oninput = (e) => setFilteringEnabled(e.currentTarget.checked); // Checked = filtrage activé
 }
 
 function showSettings() {

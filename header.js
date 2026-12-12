@@ -152,9 +152,13 @@ async function buildQuoteNotifications() {
     document.querySelector('.toggleTheme').addEventListener('click', () => {
         document.querySelector('i.deboucled-quoteround-logo').classList.toggle('dark');
 
-        if (preferDarkTheme() !== document.querySelector('#deboucled_optionEnableDeboucledDarkTheme').checked) {
-            document.querySelector('#deboucled_optionEnableDeboucledDarkTheme').click();
-        }
+        // The settings panel is only built when first opened: don't go through its checkbox to follow JVC's theme
+        const darkTheme = preferDarkTheme();
+        if (darkTheme === store.get(storage_optionEnableDeboucledDarkTheme, storage_optionEnableDeboucledDarkTheme_default)) return;
+        store.set(storage_optionEnableDeboucledDarkTheme, darkTheme);
+        toggleDeboucledDarkTheme(darkTheme);
+        const darkThemeOption = document.querySelector(`#${storage_optionEnableDeboucledDarkTheme}`);
+        if (darkThemeOption) darkThemeOption.checked = darkTheme;
     });
 }
 
