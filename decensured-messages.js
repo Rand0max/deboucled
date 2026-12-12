@@ -123,7 +123,7 @@ async function processDecensuredMessage(msgElement, decensuredMsg) {
 }
 
 async function decryptMessages() {
-    if (!await store.get(storage_optionAutoDecryptMessages, storage_optionAutoDecryptMessages_default)) {
+    if (!await getDecensuredOption(storage_optionAutoDecryptMessages, storage_optionAutoDecryptMessages_default)) {
         return;
     }
 
@@ -136,7 +136,7 @@ async function decryptMessages() {
 }
 
 async function addDecensuredBadgesToAllMessages() {
-    if (!await store.get(storage_optionEnableDecensuredBadges, storage_optionEnableDecensuredBadges_default)) {
+    if (!await getDecensuredOption(storage_optionEnableDecensuredBadges, storage_optionEnableDecensuredBadges_default)) {
         return;
     }
 

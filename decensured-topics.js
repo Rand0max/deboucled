@@ -3,7 +3,7 @@
 ///////////////////////////////////////////////////////////////////////////////////////
 
 function isTopicsDecensuredEnabled() {
-    return store.get(storage_optionEnableDecensuredTopics, storage_optionEnableDecensuredTopics_default);
+    return getDecensuredOption(storage_optionEnableDecensuredTopics, storage_optionEnableDecensuredTopics_default);
 }
 
 function extractTopicIdFromUrl(pathname) {
@@ -130,7 +130,7 @@ async function verifyCurrentTopicDecensured() {
             }
         }
 
-        if (store.get(storage_optionAutoDecryptMessages, storage_optionAutoDecryptMessages_default)) {
+        if (getDecensuredOption(storage_optionAutoDecryptMessages, storage_optionAutoDecryptMessages_default)) {
             await decryptMessages();
         }
 

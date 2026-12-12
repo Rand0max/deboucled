@@ -141,6 +141,9 @@ const deboucledPseudos = ['rand0max', 'rand0max2', 'rand0max3', 'rand0max4', 'ra
 const deboucledTopics = ['67697509', '68410257', '68982055', '70029449', '71596925', '76209003'];
 
 // Decensured
+// Interrupteur général : à false, Décensured est désactivé pour tout le monde (options forcées à désactivé,
+// section des paramètres masquée, plus aucun appel à l'API Décensured). Repasser à true suffit à tout réactiver.
+const decensuredFeatureEnabled = false;
 const decensuredBackendUrl = 'https://deboucled.randomax.com';
 const decensuredApiUrl = `${decensuredBackendUrl}/decensured/api`;
 const apiDecensuredMessagesUrl = `${decensuredApiUrl}/message`;

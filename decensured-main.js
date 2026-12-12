@@ -22,7 +22,13 @@ async function initDecensured() {
         return;
     }
 
-    if (!await store.get(storage_optionEnableDecensured, storage_optionEnableDecensured_default)) {
+    if (!decensuredFeatureEnabled) {
+        // D'ordinaire branché par le widget, cet écouteur sert aussi au thème des réactions du forum
+        setupThemeToggleListener();
+        return;
+    }
+
+    if (!await getDecensuredOption(storage_optionEnableDecensured, storage_optionEnableDecensured_default)) {
         return;
     }
 

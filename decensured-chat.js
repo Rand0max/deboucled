@@ -747,7 +747,7 @@ class DecensuredChat {
     }
 
     attachReactionUI(messageEl, message) {
-        if (!store.get(storage_optionEnableChatReactions, storage_optionEnableChatReactions_default)) return;
+        if (!getDecensuredOption(storage_optionEnableChatReactions, storage_optionEnableChatReactions_default)) return;
         const contentEl = messageEl.querySelector('.deboucled-chat-message-content');
         if (!contentEl) return;
 

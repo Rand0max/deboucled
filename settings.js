@@ -306,7 +306,7 @@ function buildSettingsPage() {
     settingsHtml += addOptionsSection(false);
     settingsHtml += addCustomisationSection(false);
     settingsHtml += addEnhancementSection(false);
-    settingsHtml += addDecensuredSection(false);
+    if (decensuredFeatureEnabled) settingsHtml += addDecensuredSection(false);
     settingsHtml += addPreBouclesSection(firstLaunch);
     settingsHtml += addEntitySettingSection(entitySubject, 'LISTE NOIRE - SUJETS', 'Mot-clé', 'Utilisez le caractère étoile * pour remplacer n\'importe quelle expression.', !firstLaunch);
     settingsHtml += addEntitySettingSection(entityAuthor, 'LISTE NOIRE - AUTEURS', 'Pseudo', undefined, false);

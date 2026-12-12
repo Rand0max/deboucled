@@ -80,6 +80,8 @@ function displaySecret() {
 }
 
 function displayAnnouncement() {
+    if (!decensuredFeatureEnabled) return; // L'annonce en cours présente le chat Décensured
+
     const announcementDisplayed = store.get(storage_announcement_displayed, storage_announcement_displayed_default);
     if (announcementDisplayed) return;
     store.set(storage_announcement_displayed, true);

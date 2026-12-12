@@ -5,7 +5,7 @@
 function createDecensuredFloatingWidget() {
     if (document.querySelector(DECENSURED_CONFIG.SELECTORS.DEBOUCLED_FLOATING_WIDGET)) return;
 
-    const chatEnabled = store.get(storage_optionEnableDecensuredChat, storage_optionEnableDecensuredChat_default);
+    const chatEnabled = getDecensuredOption(storage_optionEnableDecensuredChat, storage_optionEnableDecensuredChat_default);
     const defaultTab = chatEnabled ? 'chat' : 'topics';
 
     const widget = document.createElement('div');
@@ -223,7 +223,7 @@ function setupWidgetTabs() {
 
             // Handle tab-specific actions
             if (tabName === 'chat') {
-                const chatEnabled = store.get(storage_optionEnableDecensuredChat, storage_optionEnableDecensuredChat_default);
+                const chatEnabled = getDecensuredOption(storage_optionEnableDecensuredChat, storage_optionEnableDecensuredChat_default);
                 if (!chatEnabled) {
                     updateChatStatusWhenDisabled();
                     return;
@@ -651,7 +651,7 @@ function showErrorMessagesState(container) {
 }
 
 function startFloatingWidgetMonitoring() {
-    if (!store.get(storage_optionDisplayDecensuredWidget, storage_optionDisplayDecensuredWidget_default)) {
+    if (!getDecensuredOption(storage_optionDisplayDecensuredWidget, storage_optionDisplayDecensuredWidget_default)) {
         return;
     }
 
@@ -735,7 +735,7 @@ function updateWidgetLanguetteBadge() {
 }
 
 function toggleDecensuredFloatingWidget() {
-    const isEnabled = store.get(storage_optionDisplayDecensuredWidget, storage_optionDisplayDecensuredWidget_default);
+    const isEnabled = getDecensuredOption(storage_optionDisplayDecensuredWidget, storage_optionDisplayDecensuredWidget_default);
 
     if (isEnabled) {
         if (!document.querySelector(DECENSURED_CONFIG.SELECTORS.DEBOUCLED_FLOATING_WIDGET)) {

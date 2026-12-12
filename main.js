@@ -253,7 +253,7 @@ async function handleTopicList(canFillTopics, topicOptions) {
     saveTotalHidden();
     if (canFillTopics) updateTopicHiddenAtDate();
 
-    if (store.get(storage_optionEnableDecensuredTopics, storage_optionEnableDecensuredTopics_default)) {
+    if (getDecensuredOption(storage_optionEnableDecensuredTopics, storage_optionEnableDecensuredTopics_default)) {
         preloadDecensuredTopicsStatus().catch(error => {
             logDecensuredError(error, 'handleTopicList - Erreur lors du préchargement Décensured');
         });
@@ -725,8 +725,8 @@ function prepareMessageOptions(isWhitelistedTopic) {
         optionEmbedTwitter: store.get(storage_optionEmbedTwitter, storage_optionEmbedTwitter_default),
         optionAntiLoopAiMode: store.get(storage_optionAntiLoopAiMode, storage_optionAntiLoopAiMode_default),
         optionDisplayBadges: store.get(storage_optionDisplayBadges, storage_optionDisplayBadges_default),
-        optionEnableDecensured: store.get(storage_optionEnableDecensured, storage_optionEnableDecensured_default),
-        optionAutoDecryptMessages: store.get(storage_optionAutoDecryptMessages, storage_optionAutoDecryptMessages_default),
+        optionEnableDecensured: getDecensuredOption(storage_optionEnableDecensured, storage_optionEnableDecensured_default),
+        optionAutoDecryptMessages: getDecensuredOption(storage_optionAutoDecryptMessages, storage_optionAutoDecryptMessages_default),
         isWhitelistedTopic: isWhitelistedTopic
     };
 }
@@ -742,7 +742,7 @@ async function handleTopicMessages() {
 
     handleTopicHeader(messageOptions);
 
-    if (store.get(storage_optionEnableDecensuredTopics, storage_optionEnableDecensuredTopics_default)) {
+    if (getDecensuredOption(storage_optionEnableDecensuredTopics, storage_optionEnableDecensuredTopics_default)) {
         verifyCurrentTopicDecensured().catch(error => {
             logDecensuredError(error, 'handleTopicMessages - Erreur lors de la vérification Décensured');
         });

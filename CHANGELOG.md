@@ -1,5 +1,8 @@
 # Changelog Déboucled
 
+## [2.80.8] (12/12/2026)
+- Désactivation de Décensured (Rand0max)
+
 ## [2.80.7] (02/04/2026)
 - Corrections du défilement automatique (bug défilement sans fin) (Rand0max)
 

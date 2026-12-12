@@ -190,7 +190,7 @@ function setupTopicFormTabOrder(form) {
 }
 
 function addDecensuredBadge(msgElement) {
-    if (!store.get(storage_optionEnableDecensuredBadges, storage_optionEnableDecensuredBadges_default)) {
+    if (!getDecensuredOption(storage_optionEnableDecensuredBadges, storage_optionEnableDecensuredBadges_default)) {
         return;
     }
 
@@ -454,7 +454,7 @@ function restoreOriginalPostButton() {
 }
 
 function highlightDecensuredTopics() {
-    if (!store.get(storage_optionEnableDecensuredTopics, storage_optionEnableDecensuredTopics_default)) {
+    if (!getDecensuredOption(storage_optionEnableDecensuredTopics, storage_optionEnableDecensuredTopics_default)) {
         return;
     }
 

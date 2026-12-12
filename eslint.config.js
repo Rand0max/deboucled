@@ -39,6 +39,7 @@ const projectGlobals = {
     forumFilteringIsDisabled: 'writable', fetchedChangelog: 'writable', settingsLoaded: 'writable',
     domParser: 'readonly', regexCache: 'readonly', smileyGifMap: 'writable', brokenSmileyGifArray: 'writable',
     smileyGifRegex: 'writable', deboucledPseudos: 'readonly', deboucledTopics: 'readonly',
+    decensuredFeatureEnabled: 'readonly',
     decensuredBackendUrl: 'readonly', decensuredApiUrl: 'readonly', apiDecensuredMessagesUrl: 'readonly',
     apiDecensuredSingleMessageUrl: 'readonly', apiDecensuredUsersUrl: 'readonly',
     apiDecensuredCreateMessageUrl: 'readonly', apiDecensuredCreateTopicUrl: 'readonly',
@@ -275,7 +276,7 @@ const projectGlobals = {
     initAllSequences: 'readonly', initAllPlatitudeSequences: 'readonly',
     getRandomTopicWithMessage: 'readonly', getRandomMessageForTitle: 'readonly',
     findElement: 'readonly', cleanupTimers: 'readonly', logDecensuredError: 'readonly',
-    addAlertbox: 'readonly', fetchDecensuredApi: 'readonly',
+    addAlertbox: 'readonly', getDecensuredOption: 'readonly', fetchDecensuredApi: 'readonly',
     // decensured-api.js
     getCachedDecensuredTopics: 'readonly', setCachedDecensuredTopic: 'readonly',
     getCachedDecensuredMessages: 'readonly', setCachedDecensuredMessages: 'readonly',

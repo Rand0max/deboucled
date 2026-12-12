@@ -180,7 +180,7 @@ async function createAndShowUsersModal(users, totalCount) {
 
 function toggleDecensuredUsersCountDisplay() {
     const headerElement = document.querySelector(DECENSURED_CONFIG.SELECTORS.DEBOUCLED_HEADER_DECENSURED);
-    const isEnabled = store.get(storage_optionDisplayDecensuredUsersCount, storage_optionDisplayDecensuredUsersCount_default);
+    const isEnabled = getDecensuredOption(storage_optionDisplayDecensuredUsersCount, storage_optionDisplayDecensuredUsersCount_default);
 
     if (headerElement) {
         headerElement.style.display = isEnabled ? '' : 'none';
@@ -188,7 +188,7 @@ function toggleDecensuredUsersCountDisplay() {
 }
 
 async function startDecensuredUsersMonitoring() {
-    if (!store.get(storage_optionDisplayDecensuredUsersCount, storage_optionDisplayDecensuredUsersCount_default)) {
+    if (!getDecensuredOption(storage_optionDisplayDecensuredUsersCount, storage_optionDisplayDecensuredUsersCount_default)) {
         return;
     }
     if (decensuredUsersTimer) return;
@@ -206,7 +206,7 @@ function updateDecensuredStatsOnlineCount(count) {
 }
 
 function toggleDecensuredBadgesDisplay() {
-    const isEnabled = store.get(storage_optionEnableDecensuredBadges, storage_optionEnableDecensuredBadges_default);
+    const isEnabled = getDecensuredOption(storage_optionEnableDecensuredBadges, storage_optionEnableDecensuredBadges_default);
     const badges = document.querySelectorAll(DECENSURED_CONFIG.SELECTORS.DEBOUCLED_DECENSURED_BADGE);
 
     badges.forEach(badge => {

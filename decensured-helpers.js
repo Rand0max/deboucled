@@ -248,9 +248,19 @@ function addAlertbox(type, message, duration = DECENSURED_CONFIG.NOTIFICATION_DU
 
 window.addEventListener('beforeunload', cleanupTimers);
 
+// Options
+
+// Toute lecture d'une option Décensured passe par ici : tant que decensuredFeatureEnabled est à false,
+// l'option est désactivée pour tout le monde, quelle que soit la préférence enregistrée.
+function getDecensuredOption(optionKey, defaultValue) {
+    return decensuredFeatureEnabled && store.get(optionKey, defaultValue);
+}
+
 // API Helper
 
 async function fetchDecensuredApi(endpoint, options = {}) {
+    if (!decensuredFeatureEnabled) return null;
+
     try {
         const method = options.method || 'GET';
 

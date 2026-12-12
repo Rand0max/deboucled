@@ -1,14 +1,14 @@
 /* ==UserStyle==
 @name           JV Respawn Refined
 @namespace      deboucledjvcom
-@version        1.5.2
+@version        1.5.3
 @description    JV Respawn Refined
 @author         Rand0max
 ==/UserStyle== */
 
 @-moz-document domain("jeuxvideo.com") {
   .icon-topic-folder::before {
-    content: "\EA7A";
+    content: "\EA7E";
   }
 
   .tablesForum__cellSubject {

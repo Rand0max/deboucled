@@ -123,6 +123,8 @@ async function invalidateDecensuredTopicCache(topicId) {
 }
 
 async function pingDecensuredApi(forceUpdate = false) {
+    if (!decensuredFeatureEnabled) return;
+
     const username = getCurrentUserPseudo();
     if (!username) {
         return;
@@ -597,6 +599,8 @@ async function getChatMessages(limit = 50) {
 }
 
 function createChatEventSource(username) {
+    if (!decensuredFeatureEnabled) return null;
+
     if (!username) {
         console.error('[Chat] Username required for SSE connection');
         return null;
