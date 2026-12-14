@@ -790,13 +790,20 @@ function refreshCollapsibleContentHeight(entity) {
 
 function addSettingButton() {
     function createDeboucledButton(nativeNavbar = false) {
-        let button = document.createElement('button');
+        let button;
+        if (nativeNavbar) {
+            // New JVC toolbar: a native button, so that it follows JVC's own mobile layout
+            // The symbol has no viewBox: without its own size, it would be clipped to the size of this cropped viewBox
+            const spiralLogo = '<svg width="18px" viewBox="2 1.5 21 21" fill="currentColor"><use href="#spirallogo" width="24" height="24"/></svg>';
+            button = buildNavbarButton(spiralLogo, 'Déboucled');
+        } else {
+            button = document.createElement('button');
+            button.setAttribute('class', 'btn deboucled-button deboucled-option-button');
+            button.setAttribute('type', 'button');
+            button.innerHTML = 'Déboucled';
+        }
         button.setAttribute('id', 'deboucled-option-button');
-        // New JVC navbar: inherit native sizing via buttonsNavbar__button class
-        const navbarCls = nativeNavbar ? ' buttonsNavbar__button' : '';
-        button.setAttribute('class', `btn deboucled-button deboucled-option-button${navbarCls}${firstLaunch ? ' blinking' : ''}`);
-        button.setAttribute('type', 'button');
-        button.innerHTML = 'Déboucled';
+        if (firstLaunch) button.classList.add('blinking');
         return button;
     }
 
@@ -810,17 +817,30 @@ function addSettingButton() {
 
         const button = createDeboucledButton(true);
         button.onclick = optionOnclick;
+        const separator = buildNavbarSeparator();
 
         // Topic list: the button waits in the placeholder until the navbar shows up, and stays last (right-aligned).
         // Topic page: navbar only, and other buttons (smooth scroll, JVChat...) are free to follow it.
         const placeButton = () => {
-            const navbar = container.querySelector(':scope > .buttonsNavbar') || (isTopicList ? container : null);
-            if (!navbar) return;
-            if (button.parentElement !== navbar || (isTopicList && navbar.lastElementChild !== button)) navbar.appendChild(button);
+            const navbar = container.querySelector(':scope > .buttonsNavbar');
+            const parent = navbar || (isTopicList ? container : null);
+            if (!parent) return;
+            if (button.parentElement !== parent || (isTopicList && parent.lastElementChild !== button)) parent.appendChild(button);
+
+            // The separator only belongs between two buttons of the navbar
+            if (!navbar) {
+                separator.remove();
+                return;
+            }
+            if (button.previousElementSibling !== separator) button.before(separator);
+            refreshNavbarSeparators(navbar);
         };
         placeButton();
 
         new MutationObserver(placeButton).observe(container, { childList: true, subtree: true });
+        // The buttons wrap differently when the toolbar is resized or once the web fonts are loaded
+        new ResizeObserver(placeButton).observe(container);
+        document.fonts?.ready.then(placeButton);
     }
 
     let optionOnclick = function (e) {

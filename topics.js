@@ -1008,18 +1008,29 @@ async function buildEnableSmoothScrollButton(smoothScrollCallback) {
     let bottomMenu = document.querySelector('.bloc-outils-bottom > .bloc-pre-right') || document.querySelector(JVC_SEL.blocPreRight);
     if (!bottomMenu) return;
 
-    // New JVC toolbar: the navbar is rendered asynchronously inside its placeholder
-    if (bottomMenu.id === 'js-list-message-tools-actions') [bottomMenu] = await awaitElements(bottomMenu, ':scope > .buttonsNavbar');
+    const buildSmoothScrollLogo = (color) => `<svg width="18px" viewBox="0 20 460.088 460.088" id="deboucled-smoothscroll-logo" fill="${color}"><use href="#smoothscrolllogo"/></svg>`;
 
-    const buttonEnableSC = document.createElement('button');
+    let buttonEnableSC;
+    let separator;
+    if (bottomMenu.id === 'js-list-message-tools-actions') {
+        // New JVC toolbar: the navbar is rendered asynchronously inside its placeholder.
+        // A native button, so that it follows JVC's own mobile layout.
+        [bottomMenu] = await awaitElements(bottomMenu, ':scope > .buttonsNavbar');
+        buttonEnableSC = buildNavbarButton(buildSmoothScrollLogo('currentColor'), 'Défil. auto');
+        buttonEnableSC.classList.add('deboucled-smoothscroll-button');
+        separator = buildNavbarSeparator();
+        bottomMenu.appendChild(separator);
+    } else {
+        buttonEnableSC = document.createElement('button');
+        buttonEnableSC.className = 'btn deboucled-button deboucled-smoothscroll-button';
+        buttonEnableSC.innerHTML = buildSmoothScrollLogo('var(--jv-text-secondary)');
+    }
 
-    let smoothScrollLogo = '<svg width="18px" viewBox="0 20 460.088 460.088" id="deboucled-smoothscroll-logo" fill="var(--jv-text-secondary)"><use href="#smoothscrolllogo"/></svg>';
-    buttonEnableSC.className = 'btn deboucled-button deboucled-smoothscroll-button';
     buttonEnableSC.title = 'Activer le défilement automatique des messages avec Déboucled';
-    buttonEnableSC.innerHTML = smoothScrollLogo;
     buttonEnableSC.onclick = () => {
         smoothScrollCallback();
         buttonEnableSC.style.display = 'none';
+        separator?.remove();
     };
     bottomMenu.appendChild(buttonEnableSC);
 }

@@ -185,6 +185,7 @@ const projectGlobals = {
     addSvg: 'readonly', decryptJvCare: 'readonly', sleep: 'readonly', group: 'readonly', groupBy: 'readonly',
     removeRepeatingCharacters: 'readonly', replaceNumbersSimilarToCharacters: 'readonly',
     calcStringDistanceScore: 'readonly', awaitElements: 'readonly', onElementsAdded: 'readonly', getWordBoundsAtPosition: 'readonly',
+    buildNavbarButton: 'readonly', buildNavbarSeparator: 'readonly', refreshNavbarSeparators: 'readonly',
     getCaretCoordinates: 'readonly', getTextChildren: 'readonly', fetchHtml: 'readonly',
     fetchJson: 'readonly', fetchJsonWithParams: 'readonly', fetchWithTimeout: 'readonly',
     formatDateToFrenchFormat: 'readonly', getUUIDv4: 'readonly', dateIsToday: 'readonly',

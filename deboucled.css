@@ -1734,7 +1734,7 @@ body.deboucled-dark-theme .deboucled-ux-help strong {
   color: #fff;
   box-shadow: var(--deboucled-button-shadow);
 }
-.deboucled-smoothscroll-button {
+.deboucled-button.deboucled-smoothscroll-button {
   background-color: transparent !important;
   color: var(--jv-text-secondary) !important;
   border: 0.0625rem solid var(--jv-text-secondary) !important;
@@ -2008,63 +2008,101 @@ body.deboucled-dark-theme .deboucled-ux-help strong {
   align-self: center;
   margin: 0 0.5rem 0 0.2rem;
 }
-.buttonsNavbar > #deboucled-option-button,
-.buttonsNavbar > #deboucled-option-button.buttonsNavbar__button,
-#js-list-topics-tools-actions > #deboucled-option-button,
-#js-list-topics-tools-actions > #deboucled-option-button.buttonsNavbar__button {
-  margin-left: auto;
-  height: auto;
-  min-height: 2rem;
-  width: auto;
-  min-width: 0;
-  padding: 0 0.95rem;
-  font-size: 0.75rem;
-  letter-spacing: 0.02em;
-  border-radius: 9999px;
-  line-height: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 auto;
-  color: #fff !important;
-  background-color: #0050a6e1 !important;
-  border: var(--jv-btn-border-width, 1px) solid #2073a4 !important;
+/* Deboucled buttons of the JVC toolbar. They are native buttons (.buttonsNavbar__button with icon and label):
+   below 612px they follow JVC's own mobile layout as is, from 612px they get the Deboucled look. */
+@media (min-width: 612px) {
+  .buttonsNavbar > #deboucled-option-button,
+  .buttonsNavbar > #deboucled-option-button.buttonsNavbar__button,
+  #js-list-topics-tools-actions > #deboucled-option-button,
+  #js-list-topics-tools-actions > #deboucled-option-button.buttonsNavbar__button {
+    margin-left: auto;
+    height: auto;
+    min-height: 2rem;
+    width: auto;
+    min-width: 0;
+    padding: 0 0.95rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    border-radius: 9999px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    color: #fff !important;
+    background-color: #0050a6e1 !important;
+    border: var(--jv-btn-border-width, 1px) solid #2073a4 !important;
+    box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.25);
+    user-select: none;
+    transition:
+      color 0.15s ease-in-out,
+      background-color 0.15s ease-in-out,
+      border-color 0.15s ease-in-out,
+      box-shadow 0.15s ease-in-out;
+  }
+  .buttonsNavbar > #deboucled-option-button:focus-visible,
+  #js-list-topics-tools-actions > #deboucled-option-button:focus-visible {
+    box-shadow: none;
+  }
+  .buttonsNavbar > #deboucled-option-button:hover,
+  #js-list-topics-tools-actions > #deboucled-option-button:hover {
+    background-color: #004997e1 !important;
+    box-shadow: var(--deboucled-button-shadow);
+  }
+  .buttonsNavbar > #deboucled-option-button:active,
+  #js-list-topics-tools-actions > #deboucled-option-button:active {
+    box-shadow: none;
+  }
+  #deboucled-option-button > .buttonsNavbar__icon {
+    display: none;
+  }
+  /* Topic list toolbar is taller than messages navbar: match "Nouveau sujet" button height. */
+  #js-list-topics-tools-actions > #deboucled-option-button,
+  #js-list-topics-tools-actions > #deboucled-option-button.buttonsNavbar__button,
+  #js-list-topics-tools-actions .buttonsNavbar > #deboucled-option-button,
+  #js-list-topics-tools-actions
+    .buttonsNavbar
+    > #deboucled-option-button.buttonsNavbar__button {
+    min-height: 2.5rem;
+    padding: 0 1.1rem;
+    font-size: 0.875rem;
+  }
+  .buttonsNavbar > .buttonsNavbar__button.deboucled-smoothscroll-button {
+    background-color: transparent !important;
+    color: var(--jv-text-secondary) !important;
+    border: 1px solid var(--jv-border-color, rgba(128, 128, 128, 0.35)) !important;
+    min-width: 2rem !important;
+    min-height: 2rem;
+    width: 2rem;
+    height: 2rem;
+    padding: 0 !important;
+    border-radius: 9999px;
+    box-shadow: none !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    margin: 0 0 0 0.25rem;
+  }
+  .deboucled-smoothscroll-button > .buttonsNavbar__label {
+    display: none;
+  }
 }
-.buttonsNavbar > #deboucled-option-button:hover,
-#js-list-topics-tools-actions > #deboucled-option-button:hover {
-  background-color: #004997e1 !important;
+@media (max-width: 611.98px) {
+  /* When the toolbar wraps, keep "Deboucled" and "Defil. auto" on the same row: the first button
+     also reserves the room of the second one, and the separator between them takes it back. */
+  .buttonsNavbar > #deboucled-option-button:has(+ .buttonsNavbar__space + .deboucled-smoothscroll-button) {
+    margin-right: calc(0.3125rem + 4.5rem);
+  }
+  .buttonsNavbar > #deboucled-option-button + .buttonsNavbar__space:has(+ .deboucled-smoothscroll-button) {
+    margin-left: -4.5rem;
+  }
 }
-/* Topic list toolbar is taller than messages navbar: match "Nouveau sujet" button height. */
 #js-list-topics-tools-actions {
   display: flex;
   align-items: center;
-}
-#js-list-topics-tools-actions > #deboucled-option-button,
-#js-list-topics-tools-actions > #deboucled-option-button.buttonsNavbar__button,
-#js-list-topics-tools-actions .buttonsNavbar > #deboucled-option-button,
-#js-list-topics-tools-actions
-  .buttonsNavbar
-  > #deboucled-option-button.buttonsNavbar__button {
-  min-height: 2.5rem;
-  padding: 0 1.1rem;
-  font-size: 0.875rem;
-}
-.buttonsNavbar > .deboucled-smoothscroll-button {
-  background-color: transparent !important;
-  color: var(--jv-text-secondary) !important;
-  border: 1px solid var(--jv-border-color, rgba(128, 128, 128, 0.35)) !important;
-  min-width: 2rem !important;
-  min-height: 2rem;
-  width: 2rem;
-  height: 2rem;
-  padding: 0 !important;
-  border-radius: 9999px;
-  box-shadow: none !important;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 auto;
-  margin-left: 0.25rem;
 }
 
 .titleMessagesUsers__header,
@@ -3133,7 +3171,7 @@ input[type="search"] {
 .deboucled-settings-view {
   width: 60%;
   margin-left: 20%;
-  top: 100px;
+  top: 110px;
   max-height: calc(100vh - 140px);
   overflow-y: auto;
   position: fixed;

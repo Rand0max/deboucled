@@ -1,5 +1,8 @@
 # Changelog Déboucled
 
+## [2.81.1] (14/12/2026)
+- Correction style bouton Déboucled (Rand0max)
+
 ## [2.81.0] (12/12/2026)
 - Corrections diverses (Rand0max)
 

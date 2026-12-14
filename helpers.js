@@ -457,6 +457,40 @@ function onElementsAdded(target, selector, callback) {
     new MutationObserver(handleNewElements).observe(target, { childList: true, subtree: true });
 }
 
+// Same markup as the native buttons of the JVC toolbar (.buttonsNavbar): icon above the label on mobile.
+function buildNavbarButton(iconSvg, label) {
+    const button = document.createElement('button');
+    button.className = 'buttonsNavbar__button';
+    button.type = 'button';
+    button.innerHTML = `<i class="buttonsNavbar__icon">${iconSvg}</i><div class="buttonsNavbar__label">${label}</div>`;
+    return button;
+}
+
+// On mobile the buttons of the JVC toolbar are separated by a vertical line.
+function buildNavbarSeparator() {
+    const separator = document.createElement('span');
+    separator.className = 'buttonsNavbar__space';
+    return separator;
+}
+
+// The toolbar wraps when its buttons don't fit (see .buttonsNavbar in deboucled.css): hide the
+// separators left alone at the end or at the start of a row.
+function refreshNavbarSeparators(navbar) {
+    const isButton = (element) => !element.classList.contains('buttonsNavbar__space') && element.getClientRects().length > 0;
+    const findButton = (element, sibling) => {
+        do element = element[sibling]; while (element && !isButton(element));
+        return element;
+    };
+    navbar.querySelectorAll(':scope > .buttonsNavbar__space').forEach((separator) => {
+        const previous = findButton(separator, 'previousElementSibling');
+        const next = findButton(separator, 'nextElementSibling');
+        const sameRow = previous && next
+            && previous.offsetTop < next.offsetTop + next.offsetHeight
+            && next.offsetTop < previous.offsetTop + previous.offsetHeight;
+        separator.style.visibility = sameRow ? '' : 'hidden';
+    });
+}
+
 function getWordBoundsAtPosition(str, position) {
     const isSpace = (c) => /\s/.exec(c);
     let start = position - 1;
